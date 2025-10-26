@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Different Ways of Taking Input</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #2e8b57;
+        }
+        input, select, textarea, button {
+            margin: 5px 0;
+            padding: 5px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Taking Input in HTML</h1>
+
+    <h2>1. Text Input</h2>
+    <input type="text" id="name" placeholder="Enter your name"><br>
+
+    <h2>2. Password Input</h2>
+    <input type="password" id="password" placeholder="Enter password"><br>
+
+    <h2>3. Radio Buttons</h2>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female<br>
+
+    <h2>4. Checkboxes</h2>
+    <input type="checkbox" name="hobby" value="Reading"> Reading
+    <input type="checkbox" name="hobby" value="Sports"> Sports
+    <input type="checkbox" name="hobby" value="Music"> Music<br>
+
+    <h2>5. Dropdown List</h2>
+    <select id="country">
+        <option value="">Select Country</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="UK">UK</option>
+    </select><br>
+
+    <h2>6. Textarea</h2>
+    <textarea id="message" rows="4" placeholder="Enter your message"></textarea><br>
+
+    <h2>7. Submit Button</h2>
+    <button onclick="showInput()">Submit</button>
+
+    <script>
+        function showInput() {
+            let name = document.getElementById("name").value;
+            let password = document.getElementById("password").value;
+            let gender = document.querySelector('input[name="gender"]:checked') ? document.querySelector('input[name="gender"]:checked').value : "Not selected";
+            let hobbies = Array.from(document.querySelectorAll('input[name="hobby"]:checked')).map(h => h.value).join(", ") || "None";
+            let country = document.getElementById("country").value || "Not selected";
+            let message = document.getElementById("message").value;
+
+            alert("Name: " + name +
+                  "\nPassword: " + password +
+                  "\nGender: " + gender +
+                  "\nHobbies: " + hobbies +
+                  "\nCountry: " + country +
+                  "\nMessage: " + message);
+        }
+    </script>
+</body>
+</html>

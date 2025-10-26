@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Internal and External JavaScript Example</title>
+
+  <!-- Internal JavaScript -->
+  <script>
+    function showInternalMessage() {
+      document.getElementById("internalMsg").innerHTML = "This message is from Internal JavaScript!";
+    }
+  </script>
+</head>
+
+<body style="text-align:center; font-family:Arial; background-color:#f9f9f9; padding:40px;">
+
+  <h2>Internal and External JavaScript Example</h2>
+  <hr>
+
+  <h3>Internal JavaScript</h3>
+  <p id="internalMsg">Click the button below to run internal JavaScript.</p>
+  <button onclick="showInternalMessage()">Run Internal Script</button>
+
+  <hr>
+
+  <h3>External JavaScript</h3>
+  <p id="externalMsg">Click the button below to run external JavaScript.</p>
+  <button onclick="showExternalMessage()">Run External Script</button>
+
+  <!-- External JavaScript inside the same file (for demonstration) -->
+  <script>
+    function showExternalMessage() {
+      document.getElementById("externalMsg").innerHTML = "This message is from External JavaScript!";
+    }
+  </script>
+
+</body>
+</html>
